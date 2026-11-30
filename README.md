@@ -8,19 +8,8 @@
 > ### إضافة مقترح خطة جديدة (Submit a New Plan / Proposal)
 > **هل لديك فكرة أو مقترح لتطوير المنصة أو بناء ميزة قادمة؟**  
 > اضغط هنا لفتح تذكرة مقترح جديدة مربوطة بالمهام التنفيذية وموعد التسليم المستهدف:  
-> 🔗 **[اضغط هنا لطرح مقترح خطة عمل جديدة (Submit Proposal / Next Work)](https://github.com/jaii-plat/jaii-planning/issues/new?template=02_rfc_proposal.yml)**  
+> **[اضغط هنا لطرح مقترح خطة عمل جديدة (Submit Proposal / Next Work)](https://github.com/jaii-plat/jaii-planning/issues/new?template=02_rfc_proposal.yml)**  
 > *كل مقترح يتضمن: المشكلة، الحل، الأنظمة المتأثرة، المهام التنفيذية المرتبطة (Linked Tasks)، وموعد التسليم المستهدف (Target ETA).*
-
----
-
-## سجل الخطط المعتمدة والمهام المرتبطة والـ ETA (Active Plans Matrix)
-
-| اسم الخطة / الملحمة (Plan / Epic) | وثيقة الخطة (Document) | التذكرة المركزية (Tracker) | المهام البرمجية المرتبطة (Linked Tasks) | المسؤول (Owner) | موعد التسليم المستهدف (Target ETA) | الحالة (Status) |
-| :--- | :--- | :---: | :--- | :--- | :---: | :---: |
-| **نظام التوزيع والتوصيل ذي المرحلتين والتتبع المباشر** | [DISPATCH_AND_LOGISTICS_PLAN.md](plans/DISPATCH_AND_LOGISTICS_PLAN.md) | [#1](https://github.com/jaii-plat/jaii-planning/issues/1) | Backend: `TASK-BE-DISP-01..04`<br>Frontend: `TASK-ADM-DISP-01..02`<br>Customer: `TASK-CUST-TRK-01..02`<br>Laundry: `TASK-LAUN-ORD-01..02`<br>Driver: `TASK-DRIV-FUL-01..03` | Cross-Platform Team | **15 ديسمبر 2026** | In Progress |
-| **إعدادات أنواع الطلبات المركزية (عادي / عاجل / مجدول)** | [RFC-0001](rfcs/RFC-0001-global-order-types-enforcement.md) | [#1](https://github.com/jaii-plat/jaii-planning/issues/1) | Backend: [#514](https://github.com/jaii-plat/jaii-backend/issues/514)<br>Frontend: [#654](https://github.com/jaii-plat/jaii-frontend/issues/654)<br>Customer: [#70](https://github.com/jaii-plat/jaii-customer-app/issues/70)<br>Laundry: [#122](https://github.com/jaii-plat/jaii-laundry-app/issues/122) | `@SaifGodah-Syad`<br>`@YasmeenKhalid23`<br>`@ahmed-syad` | **5 ديسمبر 2026** | In Progress |
-| **نظام خدمة العملاء وتذاكر الدعم والشكاوى** | [RFC-0002](rfcs/RFC-0002-support-tickets-and-dispute-resolution.md) | [#494](https://github.com/jaii-plat/jaii-backend/issues/494) | Backend: [#495](https://github.com/jaii-plat/jaii-backend/issues/495), [#496](https://github.com/jaii-plat/jaii-backend/issues/496), [#497](https://github.com/jaii-plat/jaii-backend/issues/497), [#498](https://github.com/jaii-plat/jaii-backend/issues/498), [#499](https://github.com/jaii-plat/jaii-backend/issues/499), [#500](https://github.com/jaii-plat/jaii-backend/issues/500) | `@syadmostafa-essam` | **8 ديسمبر 2026** | In Progress |
-| **مركز إشعارات لوحة الإدارة المعتمد (N01–N23)** | [Matrix Doc](https://github.com/jaii-plat/jaii-backend/issues/488) | [#488](https://github.com/jaii-plat/jaii-backend/issues/488) | Backend: [#407](https://github.com/jaii-plat/jaii-backend/issues/407), [#490](https://github.com/jaii-plat/jaii-backend/issues/490), [#491](https://github.com/jaii-plat/jaii-backend/issues/491), [#492](https://github.com/jaii-plat/jaii-backend/issues/492), [#493](https://github.com/jaii-plat/jaii-backend/issues/493) | `@syadmostafa-essam` | **10 ديسمبر 2026** | In Progress |
 
 ---
 
@@ -101,7 +90,7 @@ jaii-planning/
 ## كيف تساهم بخطة عمل جديدة؟ (How to Propose Next Work)
 
 1. إذا كان لديك مقترح أو تطوير جديد: توجه إلى الرابط المباشر:  
-   👉 **[فتح مقترح خطة جديدة (New Feature Proposal / RFC)](https://github.com/jaii-plat/jaii-planning/issues/new?template=02_rfc_proposal.yml)**.
+   **[فتح مقترح خطة جديدة (New Feature Proposal / RFC)](https://github.com/jaii-plat/jaii-planning/issues/new?template=02_rfc_proposal.yml)**.
 2. املأ البيانات المطلوبة:
    * **المشكلة الحالية ودافع التطوير**.
    * **الحل المقترح وخطة التنفيذ**.
