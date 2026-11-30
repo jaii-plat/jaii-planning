@@ -1,0 +1,86 @@
+name: "🎯 Tracker Epic (ملحمة مركزية مشتركة)"
+description: "أنشئ ملحمة مركزية عابرة للأنظمة لتتبع ميزة كبرى تشمل الباكيند، لوحة الإدارة، وتطبيقات الموبايل."
+title: "[TRACKER-EPIC]: "
+labels: ["type:tracker-epic", "status:draft"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ### 🎯 Master Tracker Epic
+        تُستخدم هذه التذكرة المركزية لتنسيق ومتابعة تنفيذ المشاريع والميزات المشتركة عبر مستودعات المنصة الخمسة.
+
+  - type: textarea
+    id: strategic_objective
+    attributes:
+      label: "🎯 الهدف الاستراتيجي ووصف الملحمة (Strategic Objective)"
+      description: "ما هي الميزة الكبرى التي يتم بناؤها؟ وما الهدف التجاري والتقني منها؟"
+      placeholder: "مثال: بناء وتفعيل نظام إعدادات أنواع الطلبات المركزية (عادي / عاجل / مجدول) مع تقييد الإتاحة عبر كافة التطبيقات..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: business_value
+    attributes:
+      label: "💡 القيمة المضافة ومؤشرات النجاح (Business Value & KPIs)"
+      description: "ما القيمة التي ستعود على المستخدم، المغسلة، الكابتن، أو المنصة؟ وكيف نقيس نجاحها؟"
+      placeholder: "- رفع مرونة إدارة العمليات بنسبة 100% بدون الحاجة لـ redeployment
+- تمكين الإدارة من إيقاف الطلب العاجل أوقات الذروة
+- حماية تدفق الطلبات وسرعة الاستجابة"
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: affected_repositories
+    attributes:
+      label: "🌐 النطاق والمستودعات المستهدفة (Impacted Repositories)"
+      description: "حدد المستودعات التي ستشارك في تنفيذ هذه الملحمة:"
+      options:
+        - label: "`jaii-plat/jaii-backend` (Core API, SQL DB, SignalR Hubs, SLA Workers)"
+        - label: "`jaii-plat/jaii-frontend` (Admin Web Portal, Management Dashboards)"
+        - label: "`jaii-plat/jaii-customer-app` (Customer Mobile App - Flutter)"
+        - label: "`jaii-plat/jaii-laundry-app` (Laundry Partner Mobile App - Flutter)"
+        - label: "`jaii-plat/jaii-driver-app` (Driver Mobile App - Flutter)"
+    validations:
+      required: true
+
+  - type: textarea
+    id: child_issues_table
+    attributes:
+      label: "📋 جدول التذاكر التنفيذية التابعة (Downstream Child Issues Matrix)"
+      description: "أدرج روابط التذاكر التابعة المنشأة في كل مستودع:"
+      value: |
+        | المستودع (Repo) | التذكرة (Issue Link) | النوع (Type) | المسؤول (Assignee) | الحالة (Status) |
+        | :--- | :--- | :--- | :--- | :--- |
+        | `jaii-backend` | # | Feature / Task | @syadmostafa-essam | 🟡 In Progress |
+        | `jaii-frontend` | # | Feature / Task | @YasmeenKhalid23 | 🟡 In Progress |
+        | `jaii-customer-app` | # | Feature / Task | @ahmed-syad | 🟡 In Progress |
+        | `jaii-laundry-app` | # | Feature / Task | @ahmed-syad | 🟡 In Progress |
+        | `jaii-driver-app` | # | Feature / Task | @ahmed-syad | ⚪ Pending |
+    validations:
+      required: true
+
+  - type: textarea
+    id: definition_of_done
+    attributes:
+      label: "✅ معايير الاكتمال الشاملة (Cross-Platform Definition of Done)"
+      description: "ما هي الشروط التي بتمامها نعتبر هذه الملحمة مكتملة بنجاح بنسبة 100%؟"
+      value: |
+        - [ ] اكتمال الـ Backend APIs والـ Database Migrations واختبارها عبر Swagger / Postman.
+        - [ ] اكتمال شاشات لوحة الإدارة (Admin Frontend) وربطها بالـ APIs وتحديث الـ State محلياً.
+        - [ ] انعكاس التغييرات على واجهات وخدمات الموبايل (Customer / Laundry / Driver).
+        - [ ] إجراء فحص التكامل الشامل (End-to-End QA Integration Test) بنجاح تحت إشراف QA Lead.
+        - [ ] خلو التنفيذ من أي Breaking Changes على الإصدارات السابقة.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: priority
+    attributes:
+      label: "⚡ أولوية الملحمة (Priority)"
+      options:
+        - "P0 - أولوية قصوى (Critical / Blocker)"
+        - "P1 - أولوية عالية (High / Core Feature)"
+        - "P2 - أولوية متوسطة (Medium / Optimization)"
+        - "P3 - أولوية عادية (Low / Enhancement)"
+    validations:
+      required: true
