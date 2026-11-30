@@ -1,66 +1,66 @@
-name: "💡 RFC / Feature Proposal (طرح مقترح أو خطة عمل جديدة)"
+name: " RFC / Feature Proposal (طرح مقترح أو خطة عمل جديدة)"
 description: "اطرح فكرة جديدة أو خطة تطويرية للمنصة لمناقشتها واعتمادها قبل البدء في التنفيذ البرمجي."
 title: "[RFC/PROPOSAL]: "
 labels: ["type:rfc-proposal", "status:under-review"]
 body:
-  - type: markdown
-    attributes:
-      value: |
-        ### 💡 Welcome to JAII RFC / Next Work Proposals!
-        هذا القالب مخصص لأي زميل في الفريق يمتلك فكرة، مقترح تطوير، تحسين معماري، أو ميزة عمل قادمة.
-        المقترح هنا يتيح للفريق مناقشة الأبعاد التقنية والتجارية قبل كتابة أي كود برمجي.
+ - type: markdown
+ attributes:
+ value: |
+ ### Welcome to JAII RFC / Next Work Proposals!
+ هذا القالب مخصص لأي زميل في الفريق يمتلك فكرة، مقترح تطوير، تحسين معماري، أو ميزة عمل قادمة.
+ المقترح هنا يتيح للفريق مناقشة الأبعاد التقنية والتجارية قبل كتابة أي كود برمجي.
 
-  - type: textarea
-    id: problem_statement
-    attributes:
-      label: "🔍 المشكلة الحالية ودافع التطوير (Problem Statement & Motivation)"
-      description: "ما هو التحدي أو النقص الحالي في المنصة؟ ولماذا نحتاج لهذا التطوير الآن؟"
-      placeholder: "مثال: حالياً لا تستطيع الإدارة إيقاف خدمة الطلب العاجل عند هطول أمطار غزيرة أو حدوث ضغط غير متوقع، مما يؤدي إلى تأخر الطلبات وتراجع تقييمات العملاء..."
-    validations:
-      required: true
+ - type: textarea
+ id: problem_statement
+ attributes:
+ label: " المشكلة الحالية ودافع التطوير (Problem Statement & Motivation)"
+ description: "ما هو التحدي أو النقص الحالي في المنصة؟ ولماذا نحتاج لهذا التطوير الآن؟"
+ placeholder: "مثال: حالياً لا تستطيع الإدارة إيقاف خدمة الطلب العاجل عند هطول أمطار غزيرة أو حدوث ضغط غير متوقع، مما يؤدي إلى تأخر الطلبات وتراجع تقييمات العملاء..."
+ validations:
+ required: true
 
-  - type: textarea
-    id: proposed_solution
-    attributes:
-      label: "🚀 الحل المقترح وخطة التنفيذ (Proposed Solution & Scope)"
-      description: "كيف تقترح حل هذه المشكلة بالتفصيل؟ وما هي آلية العمل المقترحة؟"
-      placeholder: "نقترح إنشاء صفحة إعدادات مركزية في لوحة الإدارة للتحكم في مفاتيح تشغيل/إيقاف كل نوع طلب، مع إتاحة API بالباكيند للاستعلام والتحقق عند الدفع..."
-    validations:
-      required: true
+ - type: textarea
+ id: proposed_solution
+ attributes:
+ label: " الحل المقترح وخطة التنفيذ (Proposed Solution & Scope)"
+ description: "كيف تقترح حل هذه المشكلة بالتفصيل؟ وما هي آلية العمل المقترحة؟"
+ placeholder: "نقترح إنشاء صفحة إعدادات مركزية في لوحة الإدارة للتحكم في مفاتيح تشغيل/إيقاف كل نوع طلب، مع إتاحة API بالباكيند للاستعلام والتحقق عند الدفع..."
+ validations:
+ required: true
 
-  - type: checkboxes
-    id: expected_impact
-    attributes:
-      label: "🌐 الأنظمة المتأثرة بالمقترح (Affected Applications)"
-      options:
-        - label: "`jaii-backend` (تعديل الجداول / إضافة Endpoints / أحداث Background)"
-        - label: "`jaii-frontend` (صفحات جديدة في لوحة الإدارة / عناصر تحكم تفاعلية)"
-        - label: "`jaii-customer-app` (تغيير واجهات العميل / سلة المشتريات / الدفع)"
-        - label: "`jaii-laundry-app` (شاشات المغسلة / إدارة المنتجات / استقبال الطلبات)"
-        - label: "`jaii-driver-app` (شاشات الكابتن / قبول التوصيل / تتبع المسار)"
-    validations:
-      required: true
+ - type: checkboxes
+ id: expected_impact
+ attributes:
+ label: " الأنظمة المتأثرة بالمقترح (Affected Applications)"
+ options:
+ - label: "`jaii-backend` (تعديل الجداول / إضافة Endpoints / أحداث Background)"
+ - label: "`jaii-frontend` (صفحات جديدة في لوحة الإدارة / عناصر تحكم تفاعلية)"
+ - label: "`jaii-customer-app` (تغيير واجهات العميل / سلة المشتريات / الدفع)"
+ - label: "`jaii-laundry-app` (شاشات المغسلة / إدارة المنتجات / استقبال الطلبات)"
+ - label: "`jaii-driver-app` (شاشات الكابتن / قبول التوصيل / تتبع المسار)"
+ validations:
+ required: true
 
-  - type: textarea
-    id: user_experience_journey
-    attributes:
-      label: "🎨 تجربة المستخدم وسيناريو العمل (User Flow & Experience)"
-      description: "صف خطوة بخطوة كيف سيتعامل المستخدم (أو المشرف) مع هذه الميزة:"
-      placeholder: "1. يدخل الآدمن على الإعدادات -> إعدادات الطلبات.
+ - type: textarea
+ id: user_experience_journey
+ attributes:
+ label: "🎨 تجربة المستخدم وسيناريو العمل (User Flow & Experience)"
+ description: "صف خطوة بخطوة كيف سيتعامل المستخدم (أو المشرف) مع هذه الميزة:"
+ placeholder: "1. يدخل الآدمن على الإعدادات -> إعدادات الطلبات.
 2. يقوم بتعطيل 'طلب عاجل'.
 3. يفتح العميل التطبيق ويجد خيار 'طلب عاجل' غير متاح مع توضيح سبب الإيقاف المؤقت."
 
-  - type: textarea
-    id: alternatives_considered
-    attributes:
-      label: "⚖️ البدائل المدروسة (Alternatives Considered)"
-      description: "هل تم بحث حلول أخرى؟ ولماذا تم تفضيل هذا المقترح؟"
-      placeholder: "تم اقتراح تعديل الإعدادات من ملف appsettings.json في السيرفر، لكن هذا يتطلب redeployment واختصاص مهندسي الديفوبس، بينما الحل المقترح يمنح الإدارة تحكماً فورياً بدون تدخل تقني."
+ - type: textarea
+ id: alternatives_considered
+ attributes:
+ label: " البدائل المدروسة (Alternatives Considered)"
+ description: "هل تم بحث حلول أخرى؟ ولماذا تم تفضيل هذا المقترح؟"
+ placeholder: "تم اقتراح تعديل الإعدادات من ملف appsettings.json في السيرفر، لكن هذا يتطلب redeployment واختصاص مهندسي الديفوبس، بينما الحل المقترح يمنح الإدارة تحكماً فورياً بدون تدخل تقني."
 
-  - type: textarea
-    id: open_questions_risks
-    attributes:
-      label: "❓ أسئلة مفتوحة ومخاطر محتملة (Open Questions & Risks)"
-      description: "هل هناك نقاط غير محسومة أو مخاطر تقنية/أمنية تحتاج لنقاش؟"
-      placeholder: "- ما هو السلوك المتبع إذا كان هناك طلب عاجل تم إنشاؤه بالفعل قبل قيام الآدمن بتعطيل النوع؟
+ - type: textarea
+ id: open_questions_risks
+ attributes:
+ label: " أسئلة مفتوحة ومخاطر محتملة (Open Questions & Risks)"
+ description: "هل هناك نقاط غير محسومة أو مخاطر تقنية/أمنية تحتاج لنقاش؟"
+ placeholder: "- ما هو السلوك المتبع إذا كان هناك طلب عاجل تم إنشاؤه بالفعل قبل قيام الآدمن بتعطيل النوع؟
 - هل نطبق كاشينج (Redis) على الـ API لتفادي الضغط على قاعدة البيانات؟"

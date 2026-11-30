@@ -1,4 +1,4 @@
-# 🗺️ خريطة المستودعات والمسؤوليات التقنية (Repository Architecture Map)
+# خريطة المستودعات والمسؤوليات التقنية (Repository Architecture Map)
 
 | المستودع (Repository) | التوصيف التقني (Technical Description) | التقنيات الأساسية (Tech Stack) | المسؤول الأساسي (Lead) | فرع التطوير (Branch) |
 | :--- | :--- | :--- | :--- | :--- |

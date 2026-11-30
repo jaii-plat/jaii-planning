@@ -1,28 +1,28 @@
-name: "📐 Architecture Decision Record (قرار تقني أو معماري)"
+name: " Architecture Decision Record (قرار تقني أو معماري)"
 description: "توثيق قرار تقني أو هيكلي استراتيجي يؤثر على معمارية منصة جاي."
 title: "[ADR]: "
 labels: ["type:adr", "status:approved"]
 body:
-  - type: textarea
-    id: context
-    attributes:
-      label: "🔍 السياق والمشكلة (Context & Background)"
-      description: "ما هو السياق التقني أو المتطلب الذي دفعنا لاتخاذ هذا القرار؟"
-    validations:
-      required: true
+ - type: textarea
+ id: context
+ attributes:
+ label: " السياق والمشكلة (Context & Background)"
+ description: "ما هو السياق التقني أو المتطلب الذي دفعنا لاتخاذ هذا القرار؟"
+ validations:
+ required: true
 
-  - type: textarea
-    id: decision
-    attributes:
-      label: "🏛️ القرار المعتمد (The Decision)"
-      description: "ما هو القرار التقني المعتمد بالتفصيل؟"
-    validations:
-      required: true
+ - type: textarea
+ id: decision
+ attributes:
+ label: " القرار المعتمد (The Decision)"
+ description: "ما هو القرار التقني المعتمد بالتفصيل؟"
+ validations:
+ required: true
 
-  - type: textarea
-    id: consequences
-    attributes:
-      label: "📈 النتائج الإيجابية والسلبيات المقبولة (Consequences)"
-      description: "ما هي المزايا والمكاسب، وما هي التنازلات (Trade-offs)؟"
-    validations:
-      required: true
+ - type: textarea
+ id: consequences
+ attributes:
+ label: " النتائج الإيجابية والسلبيات المقبولة (Consequences)"
+ description: "ما هي المزايا والمكاسب، وما هي التنازلات (Trade-offs)؟"
+ validations:
+ required: true

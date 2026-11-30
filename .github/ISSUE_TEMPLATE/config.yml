@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: 💬 JAII Engineering Team Discussions
-    url: https://github.com/orgs/jaii-plat/discussions
-    about: Ask questions, share ideas, and connect with the engineering team.
-  - name: 📖 Platform Planning Guide
-    url: https://github.com/jaii-plat/jaii-planning/blob/main/docs/CONTRIBUTING_A_PLAN.md
-    about: Read how to propose new features, create RFCs, and track Epics.
+ - name: JAII Engineering Team Discussions
+ url: https://github.com/orgs/jaii-plat/discussions
+ about: Ask questions, share ideas, and connect with the engineering team.
+ - name: Platform Planning Guide
+ url: https://github.com/jaii-plat/jaii-planning/blob/main/docs/CONTRIBUTING_A_PLAN.md
+ about: Read how to propose new features, create RFCs, and track Epics.

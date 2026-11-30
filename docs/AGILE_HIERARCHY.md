@@ -1,15 +1,15 @@
-# 📊 التسلسل الهرمي للأجايل وإدارة المهام (JAII Agile Hierarchy)
+# التسلسل الهرمي للأجايل وإدارة المهام (JAII Agile Hierarchy)
 
 تلتزم منظومة جاي بنموذج أجايل رباعي المستويات لضمان دقة التتبع وسلاسة التنفيذ:
 
 ```text
-Level 1: [TRACKER-EPIC]  (مركزياً في مستودع jaii-planning)
-   │
-   └── Level 2: [EPIC / FEATURE] (في المستودع التنفيذي المعني، مثل jaii-backend)
-          │
-          └── Level 3: [USER STORY] (قصة مستخدم تعبر عن قيمة وظيفية)
-                 │
-                 └── Level 4: [TASK] (مهمة برمجية محددة للمطور)
+Level 1: [TRACKER-EPIC] (مركزياً في مستودع jaii-planning)
+ 
+ Level 2: [EPIC / FEATURE] (في المستودع التنفيذي المعني، مثل jaii-backend)
+ 
+ Level 3: [USER STORY] (قصة مستخدم تعبر عن قيمة وظيفية)
+ 
+ Level 4: [TASK] (مهمة برمجية محددة للمطور)
 ```
 
 ---
