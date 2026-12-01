@@ -139,9 +139,18 @@ flowchart LR
 | **التذاكر** | `GET Tickets/GetCounts` | الكل | للمشرف: الكل، غير المعينة، المعينة له، المتأخرة؛ لغيره: أعداد تذاكره. |
 | **التذاكر** | `GET Tickets/GetDetails` | الكل | المشرف: كل التفاصيل والملاحظات؛ غيره: تفاصيله وردود جاي فقط (`AdminDetails = null`). |
 | **إجراءات المشرفين** | `Assign`, `StartReview`, `ChangePriority`, `ChangeType`, `AddSupportReply`, `AddInternalNote`, `Resolve`, `Close` | المسؤول أو `SuperAdmin` (الـ `Assign` لأي مشرف) | تحديث المسار، تسجيل `TicketHistory`، وإيقاف مهل `TicketDeadline` عند الحل/الإغلاق. |
-| **طلبات الرد** | `TicketReplyRequests/Create`, `Cancel` | المسؤول / `SuperAdmin` | لا يقبل أكثر من طلب رد مفتوح لنفس الطرف؛ يختار السائق (`Pickup` أو `Delivery`). |
+| **طلبات الرد** | `TicketReplyRequests/Create`, `Cancel` | المسؤول / `SuperAdmin` | لا يقبل أكثر من طلب رد مفتوح لنفس الطرف؛ يستخدم `DeliveryType` الموجود أصلاً (`PickUp = 2` أو `Delivery = 1`) + `TargetUserId` لاختيار السائق المقصود. |
 | **طلبات الرد** | `TicketReplyRequests/GetAll`, `GetById`, `Reply` | السائق والمغسلة والمشرف | الرد مسموح حتى بعد انتهاء المهلة ما دامت التذكرة مفتوحة. |
 | **الإعدادات والبحث** | `Lookups` + `TicketReasons`, `TicketSLAs`, `TicketSettings` | المشرفون (و`Lookups` للكل حسب دوره) | تشمل `GetAllAdmins` شاملاً `SuperAdmin` النشطين. |
+
+### ج. تحديد سائق الاستلام مقابل سائق التوصيل في طلب رد السائق (`DeliveryType`)
+1. **في لوحة تحكم الأدمن (`jaii-frontend` — نافذة «طلب رد السائق»):**
+   - إذا كان للطلب **سائقان مختلفان** (`PickupDriverId != DeliveryDriverId` وكلاهما موجود): يظهر للمشرف اختيار بسيط (Radio / Dropdown):
+     * **سائق الاستلام (Leg 1)** — مع عرض اسمه (`DeliveryType.PickUp = 2`).
+     * **سائق التوصيل (Leg 2)** — مع عرض اسمه (`DeliveryType.Delivery = 1`).
+   - إذا كان **سائقاً واحداً فقط** (نفس السائق نفذ الرحلتين، أو ما زال الطلب قبل مرحلة التوصيل): يحدده النظام **تلقائياً** دون خطوة إضافية على المشرف.
+2. **في الباكيند (`POST /api/v1/TicketReplyRequests/Create`):**
+   - إعادة استخدام الـ Enum الموجود فعلياً في `Jaii.Shared.Enum.DeliveryType` (`Delivery = 1`, `PickUp = 2`) مع حفظ `TargetUserId` داخل جدول `TicketReplyRequest` لحفظ السائق المقصود بدقة وإرسال الإشعار له فقط.
 
 ### ب. الجداول المقترحة (12 جدولاً)
 1. `Ticket`
