@@ -62,7 +62,8 @@ flowchart TD
 ```text
 jaii-planning/
 ├── plans/
-│   └── DISPATCH_AND_LOGISTICS_PLAN.md   # خطة نظام التوصيل والتوزيع الشاملة
+│   ├── DISPATCH_AND_LOGISTICS_PLAN.md     # خطة نظام التوصيل والتوزيع الشاملة
+│   └── SUPPORT_TICKETS_AND_DISPUTES_PLAN.md # خطة نظام التذاكر الموحد (البلاغات والنزاعات)
 ├── .github/
 │   └── ISSUE_TEMPLATE/
 │       ├── 01_tracker_epic.yml          # قالب إنشاء الملحمة المركزية المشتركة
