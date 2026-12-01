@@ -104,7 +104,7 @@ jaii-planning/
 ## قيادة ومسؤوليات المنصة (Platform Ownership)
 
 * **Product & Agile Architecture**: الفريق القيادي لمنصة جاي (`jaii-plat`).
-* **QA Lead**: `@mohamedredafawzy` (فحص ومطابقة التكامل عبر كافة المستودعات).
+* **QA/QC**: `@mohamedredafawzy` (فحص ومطابقة التكامل عبر كافة المستودعات).
 * **Backend Core**: `@syadmostafa-essam`.
 * **Admin Frontend**: `@YasmeenKhalid23`.
 * **Mobile Ecosystem (Customer, Laundry, Driver)**: `@ahmed-syad`.
