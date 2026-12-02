@@ -13,6 +13,11 @@
 
 ---
 
+## 🏆 رأس المشروع (Master Weekly Project Tracker)
+* **[MASTER-TRACKER #4: المتابعة الأسبوعية، أولويات العمل، وتوزيع مهام الفريق عبر كل المستودعات](https://github.com/jaii-plat/jaii-planning/issues/4)**
+  * يُحدَّث أسبوعياً عبر `.github/workflows/weekly-tracker.yml` و`scripts/update_weekly_tracker.py` (يتطلب Secret باسم `JAII_TRACKER_TOKEN` لقراءة المستودعات الخاصة الـ 5).
+  * متابعة الملاحم داخل كل مستودع تتم عبر `.github/scripts/Update-EpicTracker.ps1`.
+
 ## الهدف من المستودع (Repository Purpose)
 
 مستودع `jaii-planning` هو **نقطة البداية والمرجع المركزي الموحد (Single Source of Truth)** لأي خطة عمل أو مقترح تطويري يخص منصة جاي:
