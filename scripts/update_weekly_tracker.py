@@ -58,7 +58,11 @@ def fetch_repo_snapshot(repo, token):
     open_issues = []
     page = 1
     while True:
-        batch = gh_req("GET", f"https://api.github.com/repos/{ORG}/{repo}/issues?state=open&per_page=100&page={page}", token)
+        batch = gh_req(
+            "GET",
+            f"https://api.github.com/repos/{ORG}/{repo}/issues?state=open&per_page=100&page={page}",
+            token,
+        )
         if not batch:
             break
         open_issues.extend([i for i in batch if "pull_request" not in i])
@@ -78,14 +82,32 @@ def fetch_repo_snapshot(repo, token):
 
 def classify_priority(issue_title):
     t = issue_title.lower()
-    if any(k in t for k in ["pgw", "geidea", "otp", "cfg-01", "cfg-02", "ord-01", "ord-02", "ord-03", "ord-04", "ord-05", "ord-06", "driv-ful-04", "orderstatus", "cust-pay"]):
+    if any(
+        k in t
+        for k in [
+            "pgw",
+            "geidea",
+            "otp",
+            "cfg-01",
+            "cfg-02",
+            "ord-01",
+            "ord-02",
+            "ord-03",
+            "ord-04",
+            "ord-05",
+            "ord-06",
+            "driv-ful-04",
+            "orderstatus",
+            "cust-pay",
+        ]
+    ):
         return "P0"
     if any(k in t for k in ["notif", "sup", "disp", "tickets", "set-0", "settlement", "orders", "slot"]):
         return "P1"
     return "P2"
 
 
-def build_weekly_block(snapshots, token):
+def build_weekly_block(snapshots):
     now_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     lines = [
         START_MARKER,
@@ -106,7 +128,8 @@ def build_weekly_block(snapshots, token):
         open_cnt = len(snap["open_issues"])
         pr_cnt = len(snap["open_prs"])
         c = snap["latest_commit"]
-        c_str = f"`{c['sha'][:7]}` ({c['commit']['author']['date'][:10]}): {c['commit']['message'].splitlines()[0][:55]}" if c else "-"
+        c_msg = c["commit"]["message"].splitlines()[0][:55].replace("|", "\\|") if c else ""
+        c_str = f"`{c['sha'][:7]}` ({c['commit']['author']['date'][:10]}): {c_msg}" if c else "-"
         lines.append(f"| [`{r}`](https://github.com/{ORG}/{r}) | **{open_cnt}** | {pr_cnt} | {c_str} |")
 
         for iss in snap["open_issues"]:
@@ -133,12 +156,12 @@ def build_weekly_block(snapshots, token):
         for iss in snap["open_issues"]:
             if classify_priority(iss["title"]) == "P0":
                 owners = ", ".join(f"@{a['login']}" for a in iss.get("assignees", [])) or "_unassigned_"
-                title_clean = iss["title"].replace("|", "\|")
+                title_clean = iss["title"].replace("|", "\\|")
                 lines.append(f"| `{r}` | [#{iss['number']} {title_clean}]({iss['html_url']}) | 🔴 **P0** | {owners} |")
 
     lines.extend([
         "",
-        f"### 3. توزيع العمل الحالي حسب كل عضو في الفريق (Who Is Working On What)",
+        "### 3. توزيع العمل الحالي حسب كل عضو في الفريق (Who Is Working On What)",
         "",
         "| العضو | الدور | إجمالي المفتوح | توزيع المهام (P0 / P1 / P2) | أبرز التذاكر المفتوحة |",
         "|---|---|---:|---|---|",
@@ -151,9 +174,8 @@ def build_weekly_block(snapshots, token):
         p0_c = sum(1 for x in items if x[4] == "P0")
         p1_c = sum(1 for x in items if x[4] == "P1")
         p2_c = sum(1 for x in items if x[4] == "P2")
-        # Show up to 4 highest priority items
         sorted_items = sorted(items, key=lambda x: (x[4], x[0], x[1]))[:4]
-        top_links = "<br>".join(f"[{x[0].replace('jaii-','')}#{x[1]}]({x[3]}) ({x[4]})" for x in sorted_items) or "-"
+        top_links = "<br>".join(f"[{x[0].replace('jaii-', '')}#{x[1]}]({x[3]}) ({x[4]})" for x in sorted_items) or "-"
         mention = f"`@{member}`" if member != "Unassigned" else "_Unassigned_"
         lines.append(f"| {mention} | {role} | **{len(items)}** | 🔴 {p0_c} / 🟠 {p1_c} / 🟡 {p2_c} | {top_links} |")
 
@@ -170,7 +192,7 @@ def build_weekly_block(snapshots, token):
         for iss in snap["open_issues"]:
             if classify_priority(iss["title"]) == "P1":
                 owners = ", ".join(f"@{a['login']}" for a in iss.get("assignees", [])) or "_unassigned_"
-                title_clean = iss["title"].replace("|", "\|")
+                title_clean = iss["title"].replace("|", "\\|")
                 lines.append(f"| `{r}` | [#{iss['number']} {title_clean}]({iss['html_url']}) | {owners} |")
 
     lines.extend([
@@ -179,8 +201,7 @@ def build_weekly_block(snapshots, token):
         "",
         END_MARKER,
     ])
-    return "
-".join(lines)
+    return "\n".join(lines)
 
 
 def main():
@@ -193,7 +214,7 @@ def main():
     with ThreadPoolExecutor(max_workers=5) as ex:
         snaps = [f.result() for f in [ex.submit(fetch_repo_snapshot, r, token) for r in REPOS]]
 
-    block = build_weekly_block(snaps, token)
+    block = build_weekly_block(snaps)
     if args.dry_run:
         print(block)
         return
