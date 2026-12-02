@@ -1,0 +1,36 @@
+name: Weekly Project Master Tracker Update
+
+on:
+  schedule:
+    # Runs every Sunday at 06:00 UTC (09:00 AM Riyadh time)
+    - cron: '0 6 * * 0'
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  contents: read
+
+jobs:
+  update-weekly-tracker:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout jaii-planning
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Update Cross-Repo Master Tracker Epic (#4)
+        env:
+          # Note: Set Org/Repo Secret JAII_TRACKER_TOKEN with read access to all 5 private jaii-plat repos + issues:write on jaii-planning
+          JAII_TRACKER_TOKEN: ${{ secrets.JAII_TRACKER_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          python scripts/update_weekly_tracker.py --epic 4
+
+      - name: Update Sub-Issue Tracker Blocks in jaii-planning
+        env:
+          GH_TOKEN: ${{ secrets.JAII_TRACKER_TOKEN || secrets.GITHUB_TOKEN }}
+        run: |
+          pwsh .github/scripts/Update-EpicTracker.ps1 -Repo jaii-plat/jaii-planning
