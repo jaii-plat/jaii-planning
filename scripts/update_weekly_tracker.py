@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Updates the JAII Platform Master Tracker Epic (#4) in jaii-plat/jaii-planning across all 5 repos & their Epics."""
+"""Updates the JAII Platform Program Tracker (#4) in jaii-plat/jaii-planning across all 5 repos & their Epics."""
 
 import argparse
 import datetime
@@ -63,6 +63,13 @@ def is_epic_issue(issue):
     return "epic" in labels or title_u.startswith("EPIC") or "[EPIC]" in title_u
 
 
+def clean_title(title, max_len=76):
+    t = " ".join(title.split()).replace("|", "\\|")
+    if len(t) > max_len:
+        return t[: max_len - 3].rstrip() + "..."
+    return t
+
+
 def fetch_repo_snapshot(repo, token):
     all_issues = []
     page = 1
@@ -94,24 +101,19 @@ def fetch_repo_snapshot(repo, token):
     }
 
 
-def make_bar(done, total, width=20):
-    filled = int(round(width * done / total)) if total > 0 else 0
-    return ("█" * filled) + ("░" * (width - filled))
-
-
-def epic_status_badge(epic):
+def epic_status_label(epic):
     if epic["state"] == "closed":
         reason = epic.get("state_reason") or "completed"
-        return "🚫 Won't do" if reason == "not_planned" else "✅ Done"
+        return "Won't Do" if reason == "not_planned" else "Done"
     lbls = {l["name"].lower() for l in epic.get("labels", [])}
     if "status: blocked" in lbls:
-        return "⛔ Blocked"
+        return "Blocked"
     if "status: in review" in lbls:
-        return "👀 In review"
+        return "In Review"
     sub = epic.get("sub_issues_summary") or {}
     if "status: in progress" in lbls or sub.get("completed", 0) > 0:
-        return "🚧 In progress"
-    return "📋 To do"
+        return "In Progress"
+    return "To Do"
 
 
 def classify_priority(issue_title):
@@ -141,48 +143,56 @@ def classify_priority(issue_title):
     return "P2"
 
 
+def format_owners(issue):
+    assignees = issue.get("assignees", [])
+    if not assignees:
+        return "_unassigned_"
+    return ", ".join(f"`@{a['login']}`" for a in assignees)
+
+
 def build_epics_tracker_block(snapshots, planning_epics):
     now_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
-    all_epics = []
-    for snap in snapshots:
-        for e in snap["epics"]:
-            all_epics.append((snap["repo"], e))
+    all_epics = [(snap["repo"], e) for snap in snapshots for e in snap["epics"]]
 
     total_epics = len(all_epics)
-    done_epics = sum(1 for _, e in all_epics if epic_status_badge(e) == "✅ Done")
-    in_prog = sum(1 for _, e in all_epics if epic_status_badge(e) == "🚧 In progress")
-    in_rev = sum(1 for _, e in all_epics if epic_status_badge(e) == "👀 In review")
-    blocked = sum(1 for _, e in all_epics if epic_status_badge(e) == "⛔ Blocked")
-    todo = sum(1 for _, e in all_epics if epic_status_badge(e) == "📋 To do")
-    wont = sum(1 for _, e in all_epics if epic_status_badge(e) == "🚫 Won't do")
+    counts = {
+        "Done": sum(1 for _, e in all_epics if epic_status_label(e) == "Done"),
+        "In Progress": sum(1 for _, e in all_epics if epic_status_label(e) == "In Progress"),
+        "In Review": sum(1 for _, e in all_epics if epic_status_label(e) == "In Review"),
+        "Blocked": sum(1 for _, e in all_epics if epic_status_label(e) == "Blocked"),
+        "To Do": sum(1 for _, e in all_epics if epic_status_label(e) == "To Do"),
+        "Won't Do": sum(1 for _, e in all_epics if epic_status_label(e) == "Won't Do"),
+    }
+    done_epics = counts["Done"]
     pct = int(round(100.0 * done_epics / total_epics)) if total_epics else 0
+    total_open_issues = sum(len(s["open_issues"]) for s in snapshots)
+    total_open_prs = sum(len(s["open_prs"]) for s in snapshots)
 
     def share(c):
         return f"{int(round(100.0 * c / total_epics))}%" if total_epics else "0%"
 
     lines = [
         TRACKER_START,
-        "## Cross-Repo Epics Tracker (All 5 Application Repositories)",
+        "## Cross-Repository Epics Tracker",
         "",
-        f"_Updated {now_utc} by `scripts/update_weekly_tracker.py` across `{ORG}` (`backend`, `frontend`, `customer-app`, `laundry-app`, `driver-app`). Do not edit between markers._",
+        f"_Updated {now_utc} by `scripts/update_weekly_tracker.py` across all 5 application repositories._",
         "",
-        f"**Progress:** `{make_bar(done_epics, total_epics)}` **{done_epics} of {total_epics} Repo Epics done ({pct}%)**",
+        f"**Overall Epic Progress:** **{done_epics} / {total_epics} Done ({pct}%)** | **Open Issues:** **{total_open_issues}** | **Open PRs:** **{total_open_prs}**",
         "",
         "| Status | Epics | Share |",
-        "|---|---:|---:|",
-        f"| ✅ Done | {done_epics} | {share(done_epics)} |",
-        f"| 🚧 In progress | {in_prog} | {share(in_prog)} |",
-        f"| 👀 In review | {in_rev} | {share(in_rev)} |",
-        f"| ⛔ Blocked | {blocked} | {share(blocked)} |",
-        f"| 📋 To do | {todo} | {share(todo)} |",
-        f"| 🚫 Won't do | {wont} | {share(wont)} |",
-        f"| **Total** | **{total_epics}** | **100%** |",
-        "",
-        "### By Repository (حالة الملاحم حسب كل مستودع)",
-        "",
-        "| Repository | Total Epics | ✅ Done | 🚧 Open | Child Sub-Issues (Done/Total) | Epic Completion |",
-        "|---|---:|---:|---:|---:|---|",
+        "| :--- | ---: | ---: |",
     ]
+    for st_name in ("Done", "In Progress", "In Review", "Blocked", "To Do", "Won't Do"):
+        lines.append(f"| {st_name} | {counts[st_name]} | {share(counts[st_name])} |")
+    lines.append(f"| **Total** | **{total_epics}** | **100%** |")
+
+    lines.extend([
+        "",
+        "### Progress by Repository",
+        "",
+        "| Repository | Total Epics | Done | Open | Child Sub-Issues | Completion |",
+        "| :--- | ---: | ---: | ---: | ---: | ---: |",
+    ])
 
     for snap in snapshots:
         r = snap["repo"]
@@ -194,27 +204,27 @@ def build_epics_tracker_block(snapshots, planning_epics):
         sub_t = sum((e.get("sub_issues_summary") or {}).get("total", 0) for e in es)
         r_pct = int(round(100.0 * d_c / t_c)) if t_c else 0
         lines.append(
-            f"| [`{r}`](https://github.com/{ORG}/{r}) | {t_c} | {d_c} | {o_c} | {sub_d} / {sub_t} | `{make_bar(d_c, t_c, 10)}` **{r_pct}%** |"
+            f"| [`{r}`](https://github.com/{ORG}/{r}) | {t_c} | {d_c} | {o_c} | {sub_d} / {sub_t} | **{r_pct}%** |"
         )
 
     lines.extend([
         "",
-        f"### All Epics Across the 5 Repositories ({total_epics} Epics)",
+        f"### All Repository Epics ({total_epics})",
         "",
         "| Repository | Epic | Status | Sub-Issues | Owner |",
-        "|---|---|---|---|---|",
+        "| :--- | :--- | :---: | ---: | :--- |",
     ])
 
     for repo, e in all_epics:
-        st = epic_status_badge(e)
+        st = epic_status_label(e)
         sub = e.get("sub_issues_summary") or {}
         s_tot = sub.get("total", 0)
         s_done = sub.get("completed", 0)
         s_pct = sub.get("percent_completed", 0)
-        sub_str = f"{s_done}/{s_tot} ({s_pct}%)" if s_tot else "-"
-        owners = ", ".join(f"@{a['login']}" for a in e.get("assignees", [])) or "_unassigned_"
-        title_clean = e["title"].replace("|", "\\|")
-        lines.append(f"| `{repo}` | [#{e['number']} {title_clean}]({e['html_url']}) | {st} | {sub_str} | {owners} |")
+        sub_str = f"{s_done} / {s_tot} ({s_pct}%)" if s_tot else "-"
+        lines.append(
+            f"| `{repo}` | [#{e['number']} {clean_title(e['title'])}]({e['html_url']}) | {st} | {sub_str} | {format_owners(e)} |"
+        )
 
     if planning_epics:
         lines.extend([
@@ -222,12 +232,15 @@ def build_epics_tracker_block(snapshots, planning_epics):
             "### Planning Coordination Epics (`jaii-planning`)",
             "",
             "| Epic | Status | Sub-Issues |",
-            "|---|---|---|",
+            "| :--- | :---: | ---: |",
         ])
         for pe in planning_epics:
             sub = pe.get("sub_issues_summary") or {}
-            sub_str = f"{sub.get('completed', 0)}/{sub.get('total', 0)} ({sub.get('percent_completed', 0)}%)" if sub.get("total", 0) else "-"
-            lines.append(f"| [#{pe['number']} {pe['title'].replace('|', '\\|')}]({pe['html_url']}) | {epic_status_badge(pe)} | {sub_str} |")
+            s_tot = sub.get("total", 0)
+            sub_str = f"{sub.get('completed', 0)} / {s_tot} ({sub.get('percent_completed', 0)}%)" if s_tot else "-"
+            lines.append(
+                f"| [#{pe['number']} {clean_title(pe['title'])}]({pe['html_url']}) | {epic_status_label(pe)} | {sub_str} |"
+            )
 
     lines.append(TRACKER_END)
     return "\n".join(lines)
@@ -237,12 +250,12 @@ def build_weekly_block(snapshots):
     now_utc = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     lines = [
         WEEKLY_START,
-        f"## التقرير الأسبوعي التلقائي (Updated {now_utc})",
+        f"## Weekly Delivery Report (Updated {now_utc})",
         "",
-        "### 1. الحالة العامة للمستودعات الخمسة (Repos Snapshot)",
+        "### 1. Repository Delivery Snapshot",
         "",
-        "| المستودع | الملاحم (مكتمل/إجمالي) | التذاكر المفتوحة | Open PRs | آخر Commit على `main` |",
-        "|---|---:|---:|---:|---|",
+        "| Repository | Epics (Done / Total) | Open Issues | Open PRs | Latest Commit on `main` |",
+        "| :--- | ---: | ---: | ---: | :--- |",
     ]
 
     by_assignee = {}
@@ -256,10 +269,10 @@ def build_weekly_block(snapshots):
         epics_done = sum(1 for e in snap["epics"] if e["state"] == "closed")
         pr_cnt = len(snap["open_prs"])
         c = snap["latest_commit"]
-        c_msg = c["commit"]["message"].splitlines()[0][:55].replace("|", "\\|") if c else ""
+        c_msg = clean_title(c["commit"]["message"].splitlines()[0], 52) if c else ""
         c_str = f"`{c['sha'][:7]}` ({c['commit']['author']['date'][:10]}): {c_msg}" if c else "-"
         lines.append(
-            f"| [`{r}`](https://github.com/{ORG}/{r}) | **{epics_done} / {epics_tot}** | **{open_cnt}** | {pr_cnt} | {c_str} |"
+            f"| [`{r}`](https://github.com/{ORG}/{r}) | {epics_done} / {epics_tot} | {open_cnt} | {pr_cnt} | {c_str} |"
         )
 
         for iss in snap["open_issues"]:
@@ -276,25 +289,25 @@ def build_weekly_block(snapshots):
 
     lines.extend([
         "",
-        f"### 2. المهام ذات الأولوية القصوى — P0 ({len(p0_list)} تذكرة مفتوحة)",
+        f"### 2. Critical Priority Backlog — P0 ({len(p0_list)} Open)",
         "",
-        "| المستودع | التذكرة | الأولوية | المسؤول |",
-        "|---|---|---|---|",
+        "| Repository | Issue | Priority | Owner |",
+        "| :--- | :--- | :---: | :--- |",
     ])
     for snap in snapshots:
         r = snap["repo"]
         for iss in snap["open_issues"]:
             if classify_priority(iss["title"]) == "P0":
-                owners = ", ".join(f"@{a['login']}" for a in iss.get("assignees", [])) or "_unassigned_"
-                title_clean = iss["title"].replace("|", "\\|")
-                lines.append(f"| `{r}` | [#{iss['number']} {title_clean}]({iss['html_url']}) | 🔴 **P0** | {owners} |")
+                lines.append(
+                    f"| `{r}` | [#{iss['number']} {clean_title(iss['title'])}]({iss['html_url']}) | **P0** | {format_owners(iss)} |"
+                )
 
     lines.extend([
         "",
-        "### 3. توزيع العمل الحالي حسب كل عضو في الفريق (Who Is Working On What)",
+        "### 3. Team Workload Distribution",
         "",
-        "| العضو | الدور | إجمالي المفتوح | توزيع المهام (P0 / P1 / P2) | أبرز التذاكر المفتوحة |",
-        "|---|---|---:|---|---|",
+        "| Member | Role | Open | P0 | P1 | P2 | Top Active Issues |",
+        "| :--- | :--- | ---: | ---: | ---: | ---: | :--- |",
     ])
 
     ordered_members = list(TEAM_ROLES.keys()) + sorted([m for m in by_assignee if m not in TEAM_ROLES])
@@ -304,26 +317,29 @@ def build_weekly_block(snapshots):
         p0_c = sum(1 for x in items if x[4] == "P0")
         p1_c = sum(1 for x in items if x[4] == "P1")
         p2_c = sum(1 for x in items if x[4] == "P2")
-        sorted_items = sorted(items, key=lambda x: (x[4], x[0], x[1]))[:4]
-        top_links = "<br>".join(f"[{x[0].replace('jaii-', '')}#{x[1]}]({x[3]}) ({x[4]})" for x in sorted_items) or "-"
+        sorted_items = sorted(items, key=lambda x: (x[4], x[0], x[1]))[:3]
+        top_links = ", ".join(
+            f"[{x[0].replace('jaii-', '')}#{x[1]}]({x[3]}) ({x[4]})" for x in sorted_items
+        ) or "-"
         mention = f"`@{member}`" if member != "Unassigned" else "_Unassigned_"
-        lines.append(f"| {mention} | {role} | **{len(items)}** | 🔴 {p0_c} / 🟠 {p1_c} / 🟡 {p2_c} | {top_links} |")
+        lines.append(f"| {mention} | {role} | **{len(items)}** | {p0_c} | {p1_c} | {p2_c} | {top_links} |")
 
     lines.extend([
         "",
-        f"### 4. ملخص المهام ذات الأولوية العالية — P1 ({len(p1_list)} تذكرة)",
-        "<details><summary>عرض قائمة P1 كاملة</summary>",
+        f"### 4. High Priority Backlog — P1 ({len(p1_list)} Open)",
         "",
-        "| المستودع | التذكرة | المسؤول |",
-        "|---|---|---|",
+        "<details><summary>View full P1 backlog</summary>",
+        "",
+        "| Repository | Issue | Priority | Owner |",
+        "| :--- | :--- | :---: | :--- |",
     ])
     for snap in snapshots:
         r = snap["repo"]
         for iss in snap["open_issues"]:
             if classify_priority(iss["title"]) == "P1":
-                owners = ", ".join(f"@{a['login']}" for a in iss.get("assignees", [])) or "_unassigned_"
-                title_clean = iss["title"].replace("|", "\\|")
-                lines.append(f"| `{r}` | [#{iss['number']} {title_clean}]({iss['html_url']}) | {owners} |")
+                lines.append(
+                    f"| `{r}` | [#{iss['number']} {clean_title(iss['title'])}]({iss['html_url']}) | P1 | {format_owners(iss)} |"
+                )
 
     lines.extend([
         "",
@@ -344,7 +360,7 @@ def replace_or_append(body, start_marker, end_marker, block):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--epic", type=int, default=4, help="Master Tracker epic number in jaii-plat/jaii-planning")
+    parser.add_argument("--epic", type=int, default=4, help="Master Tracker issue number in jaii-plat/jaii-planning")
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
 
@@ -371,7 +387,7 @@ def main():
     body = replace_or_append(body, WEEKLY_START, WEEKLY_END, weekly_block)
 
     gh_req("PATCH", f"https://api.github.com/repos/{ORG}/jaii-planning/issues/{args.epic}", token, {"body": body})
-    print(f"Updated jaii-planning#{args.epic} cross-repo Epics tracker + weekly snapshot cleanly.")
+    print(f"Updated jaii-planning#{args.epic} formal emoji-free tracker cleanly.")
 
 
 if __name__ == "__main__":
